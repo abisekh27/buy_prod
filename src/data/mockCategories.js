@@ -1,0 +1,42 @@
+export const mockCategories = [
+  {
+    id: 1,
+    name: 'Electronics',
+    slug: 'electronics',
+    description: 'Smartphones, audio gear, accessories & latest tech gadgets',
+    color: 'from-blue-500 to-indigo-600',
+    accent: 'bg-blue-50 text-blue-700 border-blue-200',
+  },
+  {
+    id: 2,
+    name: 'Clothing',
+    slug: 'clothing',
+    description: 'Modern apparel, comfortable casual wear & fashion accessories',
+    color: 'from-violet-500 to-purple-600',
+    accent: 'bg-purple-50 text-purple-700 border-purple-200',
+  },
+  {
+    id: 3,
+    name: 'Books',
+    slug: 'books',
+    description: 'Bestselling fiction, non-fiction, engineering & business guides',
+    color: 'from-amber-500 to-orange-600',
+    accent: 'bg-amber-50 text-amber-700 border-amber-200',
+  },
+  {
+    id: 4,
+    name: 'Home & Garden',
+    slug: 'home-garden',
+    description: 'Minimalist furniture, smart home decor & gardening essentials',
+    color: 'from-emerald-500 to-teal-600',
+    accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  },
+  {
+    id: 5,
+    name: 'Sports',
+    slug: 'sports',
+    description: 'Fitness training gear, outdoor recreation & workout apparel',
+    color: 'from-rose-500 to-pink-600',
+    accent: 'bg-rose-50 text-rose-700 border-rose-200',
+  },
+];

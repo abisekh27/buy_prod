@@ -1,0 +1,224 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Category {
+  id         Int                @id @default(autoincrement())
+  name       String             @db.VarChar(100)
+  slug       String             @unique(map: "slug") @db.VarChar(150)
+  status     categories_status? @default(active)
+  created_at DateTime?          @default(now()) @db.Timestamp(0)
+  products   products[]
+
+  @@map("categories")
+}
+
+model addresses {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  address    String    @db.Text
+  city       String    @db.VarChar(100)
+  state      String?   @db.VarChar(100)
+  pincode    String    @db.VarChar(10)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "addresses_ibfk_1")
+  orders     orders[]
+
+  @@index([user_id], map: "user_id")
+}
+
+model cart_items {
+  id         Int       @id @default(autoincrement())
+  cart_id    Int
+  product_id Int
+  quantity   Int       @default(1)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  carts      carts     @relation(fields: [cart_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "cart_items_ibfk_1")
+  products   products  @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "cart_items_ibfk_2")
+
+  @@unique([cart_id, product_id], map: "unique_cart_product")
+  @@index([product_id], map: "product_id")
+}
+
+model carts {
+  id         Int          @id @default(autoincrement())
+  user_id    Int          @unique(map: "user_id")
+  created_at DateTime?    @default(now()) @db.Timestamp(0)
+  updated_at DateTime?    @default(now()) @db.Timestamp(0)
+  cart_items cart_items[]
+  users      users        @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "carts_ibfk_1")
+}
+
+model order_items {
+  id         Int       @id @default(autoincrement())
+  order_id   Int
+  product_id Int
+  quantity   Int
+  price      Decimal   @db.Decimal(10, 2)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  orders     orders    @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "order_items_ibfk_1")
+  products   products  @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "order_items_ibfk_2")
+
+  @@index([order_id], map: "order_id")
+  @@index([product_id], map: "product_id")
+}
+
+model orders {
+  id           Int            @id @default(autoincrement())
+  user_id      Int
+  address_id   Int
+  total_amount Decimal        @db.Decimal(10, 2)
+  status       orders_status? @default(pending)
+  created_at   DateTime?      @default(now()) @db.Timestamp(0)
+  updated_at   DateTime?      @default(now()) @db.Timestamp(0)
+  order_items  order_items[]
+  users        users          @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "orders_ibfk_1")
+  addresses    addresses      @relation(fields: [address_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "orders_ibfk_2")
+  payments     payments[]
+
+  @@index([address_id], map: "address_id")
+  @@index([user_id], map: "user_id")
+}
+
+model payments {
+  id             Int                      @id @default(autoincrement())
+  order_id       Int
+  payment_id     String?                  @unique(map: "payment_id") @db.VarChar(255)
+  payment_method payments_payment_method? @default(cod)
+  amount         Decimal                  @db.Decimal(10, 2)
+  status         payments_status?         @default(pending)
+  created_at     DateTime?                @default(now()) @db.Timestamp(0)
+  updated_at     DateTime?                @default(now()) @db.Timestamp(0)
+  orders         orders                   @relation(fields: [order_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "payments_ibfk_1")
+
+  @@index([order_id], map: "order_id")
+}
+
+model product_images {
+  id         Int       @id @default(autoincrement())
+  product_id Int
+  image_url  String    @db.VarChar(500)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  products   products  @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "product_images_ibfk_1")
+
+  @@index([product_id], map: "product_id")
+}
+
+model products {
+  id             Int              @id @default(autoincrement())
+  category_id    Int
+  name           String           @db.VarChar(200)
+  description    String?          @db.Text
+  price          Decimal          @db.Decimal(10, 2)
+  stock          Int?             @default(0)
+  status         products_status? @default(active)
+  created_at     DateTime?        @default(now()) @db.Timestamp(0)
+  updated_at     DateTime?        @default(now()) @db.Timestamp(0)
+  cart_items     cart_items[]
+  order_items    order_items[]
+  product_images product_images[]
+  categories     Category         @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "products_ibfk_1")
+  wishlists      wishlists[]
+
+  @@index([category_id], map: "category_id")
+}
+
+model users {
+  id               Int                @id @default(autoincrement())
+  name             String             @db.VarChar(100)
+  email            String             @unique(map: "email") @db.VarChar(150)
+  password         String             @db.VarChar(255)
+  role             users_role?        @default(customer)
+  created_at       DateTime?          @default(now()) @db.Timestamp(0)
+  updated_at       DateTime?          @default(now()) @db.Timestamp(0)
+  addresses        addresses[]
+  ai_conversations ai_conversations[]
+  carts            carts?
+  orders           orders[]
+  wishlists        wishlists[]
+}
+
+model wishlists {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  product_id Int
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wishlists_ibfk_1")
+  products   products  @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "wishlists_ibfk_2")
+
+  @@unique([user_id, product_id], map: "unique_wishlist_product")
+  @@index([product_id], map: "product_id")
+}
+
+model ai_conversations {
+  id          Int           @id @default(autoincrement())
+  user_id     Int
+  title       String        @default("Shopping Assistant") @db.VarChar(255)
+  created_at  DateTime?     @default(now()) @db.Timestamp(0)
+  updated_at  DateTime?     @default(now()) @db.Timestamp(0)
+  users       users         @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_ai_conversations_user")
+  ai_messages ai_messages[]
+
+  @@index([user_id], map: "idx_ai_conversations_user_id")
+}
+
+model ai_messages {
+  id               Int              @id @default(autoincrement())
+  conversation_id  Int
+  role             ai_messages_role
+  content          String           @db.Text
+  type             String?          @default("text") @db.VarChar(50)
+  metadata         Json?
+  created_at       DateTime?        @default(now()) @db.Timestamp(0)
+  ai_conversations ai_conversations @relation(fields: [conversation_id], references: [id], onDelete: Cascade, map: "fk_ai_messages_conversation")
+
+  @@index([conversation_id], map: "idx_ai_messages_conversation_id")
+  @@index([created_at], map: "idx_ai_messages_created_at")
+}
+
+enum ai_messages_role {
+  user
+  assistant
+}
+
+enum payments_payment_method {
+  cod
+  upi
+  card
+  netbanking
+}
+
+enum categories_status {
+  active
+  inactive
+}
+
+enum orders_status {
+  pending
+  confirmed
+  processing
+  shipped
+  delivered
+  cancelled
+}
+
+enum users_role {
+  customer
+  admin
+}
+
+enum payments_status {
+  pending
+  success
+  failed
+  refunded
+}
+
+enum products_status {
+  active
+  inactive
+}
