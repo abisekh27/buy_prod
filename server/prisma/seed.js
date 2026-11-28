@@ -27,23 +27,11 @@ async function main() {
   // 2. Seed Users (used in LoginPage quick test accounts)
   const usersData = [
     {
-      name: 'John Doe',
-      email: 'john@gmail.com',
-      password: 'deepika',
+      name: 'Demo Customer',
+      email: 'customer@example.com',
+      password: 'Demo@123',
       role: 'customer',
     },
-    {
-      name: 'Admin Deepak',
-      email: 'admin@ecommerce.com',
-      password: 'deepak',
-      role: 'admin',
-    },
-     {
-      name: 'Abisekh',
-      email: 'abisekh@gmail.com',
-      password: 'Abisekh',
-      role: 'customer',
-    }
   ];
 
   for (const u of usersData) {
@@ -57,7 +45,7 @@ async function main() {
       create: u,
     });
   }
-  console.log('✅ Demo Users seeded: john@gmail.com / deepika and admin@ecommerce.com / deepak');
+  console.log('✅ Demo User seeded: customer@example.com / Demo@123');
 
   // 3. Seed Sample Products
   const sampleProducts = [

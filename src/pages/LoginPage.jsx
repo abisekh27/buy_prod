@@ -218,38 +218,26 @@ export const LoginPage = () => {
               </button>
             </form>
 
-            {/* Quick Demo Test Accounts */}
+            {/* Quick Demo Test Account */}
             <div className="mt-8 pt-6 border-t border-slate-100">
               <span className="text-[11px] font-semibold text-slate-500 block mb-2">
-                Quick Test Accounts:
+                Quick Test Account:
               </span>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <button
-                  type="button"
-                  onClick={() => handleFillDemo('john@gmail.com', 'deepika')}
-                  className="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition text-left cursor-pointer group"
-                >
+              <button
+                type="button"
+                onClick={() => handleFillDemo('customer@example.com', 'Demo@123')}
+                className="w-full p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition text-left cursor-pointer group"
+              >
+                <div className="flex items-center justify-between">
                   <span className="font-semibold text-slate-800 text-[11px] block group-hover:text-indigo-600">
                     Customer Account
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono truncate block">
-                    john@gmail.com
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleFillDemo('admin@ecommerce.com', 'deepak')}
-                  className="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition text-left cursor-pointer group"
-                >
-                  <span className="font-semibold text-slate-800 text-[11px] block group-hover:text-indigo-600">
-                    Admin Account
-                  </span>
-                  <span className="text-[10px] text-slate-400 font-mono truncate block">
-                    admin@ecommerce.com
-                  </span>
-                </button>
-              </div>
+                  <span className="text-[10px] text-indigo-500 font-medium">Click to fill</span>
+                </div>
+                <span className="text-[10px] text-slate-400 font-mono truncate block mt-0.5">
+                  customer@example.com / Demo@123
+                </span>
+              </button>
             </div>
           </div>
         </div>

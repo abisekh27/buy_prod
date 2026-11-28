@@ -119,17 +119,13 @@ docker compose exec backend npm run prisma:seed
 
 ---
 
-## 👥 Demo Accounts (Pre-Seeded)
+## 👥 Demo Account (Pre-Seeded)
 
-The login page includes quick autofill buttons for testing:
+The login page includes a quick autofill option for testing:
 
 | Role | Email | Password | Permissions |
 | :--- | :--- | :--- | :--- |
-| **Customer** | `john@gmail.com` | `deepika` | Browse, Cart, Checkout, Wishlist |
-| **Admin** | `admin@ecommerce.com` | `deepak` | Product & Category Management, Dashboard |
-| **Customer** | `abisekh@gmail.com` | `Abisekh` | Standard Customer Profile |
-
----
+| **Customer** | `customer@example.com` | `Demo@123` | Full Access (Browse, Cart, Orders, AI Concierge) |
 
 ## 💻 Local Development (Without Docker)
 
