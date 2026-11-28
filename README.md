@@ -1,4 +1,4 @@
-# 🛒 Product-X — Full-Stack E-Commerce Platform with AI Assistant
+# 🛒 buy_prod — Full-Stack E-Commerce Platform with AI Assistant
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
@@ -86,8 +86,8 @@ graph TD
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/your-username/product-x.git
-cd product-x
+git clone https://github.com/abisekh27/buy_prod.git
+cd buy_prod
 ```
 
 ### 3. Configure Environment Variables
@@ -183,7 +183,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 ## 📁 Project Structure
 
 ```text
-product-x/
+buy_prod/
 ├── public/                  # Public assets
 ├── src/                     # React 19 Frontend
 │   ├── assets/              # Static styling and images
